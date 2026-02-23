@@ -25,9 +25,9 @@ class OrderTest {
     
     @Test
     void testPlaceOrder() {
-    	when(paymentService.processPayment(10000000)).thenReturn(true);
+    	when(paymentService.processPayment(100000)).thenReturn(true);
     	String result=orderService.placeOrder(product, 2);
-    	assertEquals("Order Placed Successfully. Total:100000.0",result);
+    	assertEquals("Order placed successfully. Total price: 100000.0",result);
     	assertEquals(8,product.getStock());
     	verify(paymentService).processPayment(100000);
     }
